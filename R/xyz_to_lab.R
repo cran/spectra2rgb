@@ -1,23 +1,26 @@
-#' Convert CIE XYZ directly to CIELAB
+#' Convert CIE XYZ Directly to CIELAB
 #'
 #' Converts CIE XYZ tristimulus values directly to CIELAB coordinates
-#' using the specified reference white. This calculation does not pass
-#' through sRGB and therefore does not introduce sRGB gamut clipping,
-#' gamma encoding, or 8-bit quantization.
+#' using the specified reference white. The calculation does not pass
+#' through sRGB and therefore avoids sRGB gamut clipping, gamma encoding,
+#' and 8-bit quantization.
 #'
-#' @param XYZ A data.frame with columns \code{X}, \code{Y}, \code{Z}, or
-#'   a numeric matrix with 3 columns. XYZ values and \code{white} must use
-#'   the same scale.
+#' @param XYZ A data.frame with columns \code{X}, \code{Y}, and \code{Z},
+#'   or a numeric matrix with three columns. XYZ values and \code{white}
+#'   must use the same scale.
 #' @param white Reference white point, expressed on the same scale as
-#'   \code{XYZ}. Defaults to D65
+#'   \code{XYZ}. Must contain three positive, finite values named
+#'   \code{X}, \code{Y}, and \code{Z}. Defaults to D65
 #'   (\code{c(X = 95.047, Y = 100, Z = 108.883)}).
 #'
-#' @return A data.frame with numeric columns \code{L}, \code{a}, \code{b}.
+#' @return A data.frame with numeric columns \code{L}, \code{a}, and
+#'   \code{b}.
 #'
 #' @details
-#' The standard CIELAB piecewise function is applied to the ratios
-#' \eqn{X/X_n}, \eqn{Y/Y_n}, and \eqn{Z/Z_n}. Missing XYZ values propagate
-#' to the corresponding output coordinates.
+#'   The standard CIELAB piecewise function is applied to XYZ values
+#'   normalized by the corresponding reference-white tristimulus values.
+#'   Missing XYZ values propagate to the output coordinates that depend
+#'   on them.
 #'
 #' @export
 xyz_to_lab <- function(XYZ, white = c(X = 95.047, Y = 100, Z = 108.883)) {

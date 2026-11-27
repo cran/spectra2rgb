@@ -1,3 +1,15 @@
+# spectra2rgb 0.1.2
+
+## Bug fixes
+
+* Corrected XYZ scaling in `xyz_to_rgb()` before conversion
+  to linear sRGB, preventing colour casts caused by
+  independently normalizing the XYZ components.
+* Added regression tests for D65 reference-white conversion,
+  RGB output structure, data-frame input, and invalid inputs.
+* Clarified that the standard D65 sRGB matrix is used and
+  chromatic adaptation from other reference whites is not
+  implemented.
 
 # spectra2rgb 0.1.1
 

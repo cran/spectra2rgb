@@ -7,17 +7,21 @@
 xyz_to_rgb(XYZ, white = c(X = 95.047, Y = 100, Z = 108.883))
 }
 \arguments{
-\item{XYZ}{A data.frame with columns \code{X}, \code{Y}, \code{Z} (as
-returned by \code{\link{hs_to_xyz}}), or a numeric matrix with 3
-columns.}
+\item{XYZ}{A data.frame with columns \code{X}, \code{Y}, \code{Z}
+(as returned by \code{\link{hs_to_xyz}}), or a numeric matrix
+with exactly 3 columns.}
 
 \item{white}{Reference white point. Defaults to D65
-(\code{c(X = 95.047, Y = 100, Z = 108.883)}).}
+(\code{c(X = 95.047, Y = 100, Z = 108.883)}).
+This function uses the standard D65 sRGB conversion matrix.
+Chromatic adaptation from other reference whites is not performed.}
 }
 \value{
 A data.frame with integer columns \code{R}, \code{G}, \code{B}
-  (0-255) and character column \code{hex} (e.g. \code{"#654909"}).
+  (0-255) and a character column \code{hex}
+  (e.g. \code{"#654909"}).
 }
 \description{
-Convert CIE XYZ to sRGB
+Convert CIE XYZ tristimulus values to 8-bit sRGB colour values
+and hexadecimal colour codes using the standard D65 sRGB matrix.
 }

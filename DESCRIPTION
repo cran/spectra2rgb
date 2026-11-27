@@ -2,7 +2,7 @@ Package: spectra2rgb
 Type: Package
 Title: Convert Spectral Signatures to sRGB and CIELAB Colour
         Coordinates
-Version: 0.1.1
+Version: 0.1.2
 Authors@R: person("Jhohan", "Elguera", email = "jelguerat@gmail.com", role = c("aut", "cre"))
 Description: Converts hyperspectral reflectance signatures to sRGB hex codes and
     CIE L*a*b* coordinates using the
@@ -20,8 +20,8 @@ Suggests: testthat (>= 3.0.0), knitr, rmarkdown
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-11-16 09:17:46 UTC; jhohan.elguera
+Packaged: 2026-11-27 14:12:14 UTC; jhohan.elguera
 Author: Jhohan Elguera [aut, cre]
 Maintainer: Jhohan Elguera <jelguerat@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-11-16 09:50:02 UTC
+Date/Publication: 2026-11-27 14:30:02 UTC
